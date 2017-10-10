@@ -13,12 +13,12 @@ Add the following to the root gradle file.
 
 ### Step 2
 #### Add Core Library as a gradle dependency
-    compile 'com.github.appsflyio.appsfly-runtime-android:core:0.0.16'
+    compile 'com.github.appsflyio.appsfly-runtime-android:core:+'
 
 Core library has all the libraries to run Appsfly Plugins.
 
 #### Add Microapp Library as a gradle dependency
-    compile 'com.github.appsflyio.appsfly-runtime-android:micro-app:0.0.16'
+    compile 'com.github.appsflyio.appsfly-runtime-android:micro-app:+'
 
 This library has the dependency on Core Library. This will enable MicroApps to fly into the user's context in the publisher application.
 
@@ -33,9 +33,11 @@ Override your Application/Activity3 Instance onCreate() method
 	@Override
 	public void onCreate() {
 		super.onCreate();
-		String repoUrl = "REPO_URL"; // Current repo url is 'https://microapps.appsfly.io/executor/fetch-build'
-		String microModuleId = "MICRO_MODULE_ID"; // MicroApp Id
-		String associationKey = "YOUR_ASSOCIATION_KEY"; // Association key created on the dashboard
+		String repoUrl = "REPO_URL"; 
+                // Current repo url is 'https://microapps.appsfly.io/executor/fetch-build'
+		
+                String microModuleId = "MICRO_MODULE_HANDLE"; // MicroApp Id
+		String associationKey = "APPLICATION_KEY"; // Application key created on the dashboard
 
 		ArrayList<AppsFlyClientConfig> appsFlyClientConfigs = new ArrayList<AppsFlyClientConfig>();
 		AppsFlyClientConfig appsflyConfig = new AppsFlyClientConfig(microModuleId,  associationKey, repoUrl);
@@ -46,7 +48,7 @@ Override your Application/Activity3 Instance onCreate() method
 This will start the process of syncing Metadata required to run MicroApp in your application. 
 
 > Note: **If you are using application class, do not forget to reference the class name in your manifest file.**
-> Note: PROJECT_ID, MICROAPP_ID & ASSOCIATION_KEY can be obtained from MicroApp Service Provider.
+> Note: MICRO_MODULE_HANDLE & APPLICATION_KEY can be obtained from MicroApp Service Provider.
 
 
 ### Step 4
@@ -55,7 +57,7 @@ This will start the process of syncing Metadata required to run MicroApp in your
 
 To launch the MicroApp, run the following snippet where there is a call to action.
 
-	AppsFlyProvider.getInstance().pushApp("MICRO_MODULE_ID", "ASSOCIATION_ID", "INTENT", new JSONObject()*{}*, context);
+	AppsFlyProvider.getInstance().pushApp("MICRO_MODULE_HANDLE", "APPLICATION_KEY", "INTENT", new JSONObject()*{}*, context);
 
 > Note: This will create an overlay activity showing the MicroApp.
 
@@ -68,8 +70,7 @@ ___
     //Put user context data inside a JSONobject and pass it as intent data.
     JSONObject userContextData = new JSONObject();
     data.put(*key* , *value*);
-    String intentString = "INTENT";
-    AppsFlyProvider.getInstance().pushApp("MICRO_MODULE_ID", "ASSOCIATION_ID", intentString", userContextData, context);
+    AppsFlyProvider.getInstance().pushApp("MICRO_MODULE_HANDLE", "APPLICATION_KEY", "INTENT", userContextData, context);
 
 ### To retrieve data from the MicroApp:
 

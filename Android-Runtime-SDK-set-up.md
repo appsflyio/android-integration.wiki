@@ -35,8 +35,7 @@ Override your Application/Activity3 Instance onCreate() method
 		super.onCreate();
 		String repoUrl = "REPO_URL"; 
                 // Current repo url is 'https://microapps.appsfly.io/executor/fetch-build'
-		
-                String microModuleId = "MICRO_MODULE_HANDLE"; // MicroApp Id
+		String microModuleId = "MICRO_MODULE_HANDLE"; // MicroApp Id
 		String associationKey = "APPLICATION_KEY"; // Application key created on the dashboard
 
 		ArrayList<AppsFlyClientConfig> appsFlyClientConfigs = new ArrayList<AppsFlyClientConfig>();
